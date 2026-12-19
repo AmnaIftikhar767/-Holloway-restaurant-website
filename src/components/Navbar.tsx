@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ShoppingBag, Menu, X } from "lucide-react";
+import { ShoppingBag, Phone } from "lucide-react";
 import { useCart } from "./CartContext";
 import { SITE } from "@/data/site";
 
@@ -17,7 +17,6 @@ const LINKS = [
 export default function Navbar() {
   const pathname = usePathname();
   const { count, openCart } = useCart();
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   // Navbar gets a solid background after scrolling a little
@@ -28,18 +27,15 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close mobile menu when the page changes
-  useEffect(() => setMobileOpen(false), [pathname]);
-
   if (pathname.startsWith("/admin")) return null;
 
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
-        scrolled || mobileOpen ? "bg-ink/90 backdrop-blur-md border-b border-brass/15" : "bg-transparent"
+        scrolled ? "bg-ink/90 backdrop-blur-md border-b border-brass/15" : "bg-transparent"
       }`}
     >
-      <nav className="max-w-7xl mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between">
+      <nav className="max-w-7xl mx-auto px-5 sm:px-8 h-[60px] md:h-[72px] flex items-center justify-between">
         <Link href="/" className="flex flex-col leading-none">
           <span className="font-display text-2xl tracking-wide text-cream">{SITE.name}</span>
           <span className="text-[9px] uppercase tracking-[0.35em] text-brass">American Grill</span>
@@ -69,7 +65,7 @@ export default function Navbar() {
             type="button"
             onClick={openCart}
             aria-label="Open cart"
-            className="relative w-11 h-11 rounded-full flex items-center justify-center hover:bg-white/10 transition"
+            className="relative hidden md:flex w-11 h-11 rounded-full items-center justify-center hover:bg-white/10 transition"
           >
             <ShoppingBag className="w-5 h-5" />
             {count > 0 && (
@@ -78,30 +74,17 @@ export default function Navbar() {
               </span>
             )}
           </button>
-          <button
-            type="button"
-            className="md:hidden w-11 h-11 flex items-center justify-center"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
+          {/* On phones: quick call button (the bottom tab bar has the cart) */}
+          <a
+            href={`tel:${SITE.phone}`}
+            aria-label="Call the restaurant"
+            className="md:hidden w-10 h-10 rounded-full border border-brass/30 flex items-center justify-center text-brass"
           >
-            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+            <Phone className="w-4 h-4" />
+          </a>
         </div>
       </nav>
 
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <div className="md:hidden px-6 pb-8 pt-2 flex flex-col gap-5 border-t border-brass/15">
-          {LINKS.map((link) => (
-            <Link key={link.href} href={link.href} className="font-display text-2xl">
-              {link.label}
-            </Link>
-          ))}
-          <Link href="/menu" className="btn-primary mt-2">
-            Order Online
-          </Link>
-        </div>
-      )}
     </header>
   );
 }

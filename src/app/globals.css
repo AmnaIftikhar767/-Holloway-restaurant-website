@@ -128,3 +128,15 @@ select.field option {
 .no-scrollbar {
   scrollbar-width: none;
 }
+
+/* ---------- App feel on phones ---------- */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  overscroll-behavior-y: none;
+}
+button,
+a {
+  touch-action: manipulation; /* no double-tap zoom delay */
+}

@@ -9,7 +9,29 @@ export default function DishCard({ item }: { item: MenuItem }) {
   const { add } = useCart();
 
   return (
-    <article className="group h-full flex flex-col rounded-2xl overflow-hidden bg-char border border-brass/15 hover:border-brass/40 transition-colors">
+    <>
+      {/* ---------- Phones: app-style row (photo left, details right) ---------- */}
+      <article className="sm:hidden flex gap-4 items-center rounded-2xl bg-char border border-brass/15 p-3">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={item.image} alt={item.name} loading="lazy" className="w-24 h-24 rounded-xl object-cover flex-shrink-0" />
+        <div className="flex-1 min-w-0">
+          {item.tags?.[0] && <span className="text-[9px] uppercase tracking-widest text-brass">{item.tags[0]}</span>}
+          <h3 className="font-display text-lg leading-tight">{item.name}</h3>
+          <p className="text-xs text-cream/55 mt-1 line-clamp-2">{item.description}</p>
+          <p className="text-brass text-sm font-medium mt-1.5">{money(item.price)}</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => add(item.id)}
+          aria-label={`Add ${item.name}`}
+          className="w-10 h-10 flex-shrink-0 self-end rounded-full bg-brass text-ink flex items-center justify-center active:scale-90 transition"
+        >
+          <Plus className="w-5 h-5" />
+        </button>
+      </article>
+
+      {/* ---------- Tablets & desktop: photo card ---------- */}
+    <article className="hidden sm:flex group h-full flex-col rounded-2xl overflow-hidden bg-char border border-brass/15 hover:border-brass/40 transition-colors">
       <div className="relative aspect-square overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={item.image} alt={item.name} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
@@ -34,5 +56,6 @@ export default function DishCard({ item }: { item: MenuItem }) {
         </button>
       </div>
     </article>
+    </>
   );
 }

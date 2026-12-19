@@ -18,13 +18,21 @@ export default function CartDrawer() {
       />
 
       {/* Drawer */}
+      {/* Phones: sheet that slides up from the bottom. Desktop: drawer from the right */}
       <aside
-        className={`fixed top-0 right-0 z-[70] h-full w-full max-w-md bg-char border-l border-brass/20 flex flex-col transition-transform duration-300 ${
-          isOpen ? "translate-x-0" : "translate-x-full"
+        className={`fixed z-[70] bg-char flex flex-col transition-transform duration-300 ease-out
+          inset-x-0 bottom-0 max-h-[88vh] rounded-t-[28px] border-t border-brass/20
+          md:inset-x-auto md:top-0 md:right-0 md:bottom-auto md:h-full md:max-h-none md:w-full md:max-w-md md:rounded-none md:border-t-0 md:border-l ${
+          isOpen ? "translate-y-0 md:translate-x-0" : "translate-y-full md:translate-y-0 md:translate-x-full"
         }`}
+        style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
         aria-hidden={!isOpen}
       >
-        <div className="flex items-center justify-between px-6 h-[72px] border-b border-brass/15">
+        {/* Grab handle (phones) */}
+        <div className="md:hidden flex justify-center pt-3">
+          <span className="w-10 h-1.5 rounded-full bg-cream/20" />
+        </div>
+        <div className="flex items-center justify-between px-6 h-[60px] md:h-[72px] border-b border-brass/15">
           <h2 className="font-display text-2xl">Your Order</h2>
           <button type="button" onClick={closeCart} aria-label="Close cart" className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/10">
             <X className="w-5 h-5" />
@@ -32,7 +40,7 @@ export default function CartDrawer() {
         </div>
 
         {lines.length === 0 ? (
-          <div className="flex-1 flex flex-col items-center justify-center text-center px-8 gap-4">
+          <div className="flex-1 flex flex-col items-center justify-center text-center px-8 py-14 gap-4">
             <ShoppingBag className="w-10 h-10 text-brass" />
             <p className="text-cream/70">Your basket is empty.</p>
             <Link href="/menu" onClick={closeCart} className="btn-primary">

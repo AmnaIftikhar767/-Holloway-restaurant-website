@@ -5,16 +5,20 @@ import { CartProvider } from "@/components/CartContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
+import MobileTabBar from "@/components/MobileTabBar";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
   title: `${SITE.fullName} — Steaks, Burgers & Smokehouse BBQ`,
   description: `${SITE.tagline}. Order online for pickup or delivery, or reserve your table.`,
+  // Lets people "Add to Home Screen" and open the site like an app
+  appleWebApp: { capable: true, title: SITE.name, statusBarStyle: "black-translucent" },
 };
 
 export const viewport: Viewport = {
   themeColor: "#15100D",
+  viewportFit: "cover", // use the full phone screen (notch area too)
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -40,6 +44,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main className="min-h-screen">{children}</main>
           <Suspense fallback={null}>
             <Footer />
+            {/* Space so the last content is not hidden behind the phone tab bar */}
+            <div className="md:hidden h-[calc(72px+env(safe-area-inset-bottom))] bg-ink" />
+            <MobileTabBar />
             <CartDrawer />
           </Suspense>
         </CartProvider>

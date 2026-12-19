@@ -42,18 +42,18 @@ export default function PageHeader({
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/60" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_40%,rgba(217,119,47,0.18),transparent_50%)]" />
 
-      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-32 pb-16 md:pt-40 md:pb-24 grid gap-12 lg:grid-cols-[1.1fr_1fr] items-center md:min-h-[620px]">
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-24 pb-12 md:pt-40 md:pb-24 grid gap-12 lg:grid-cols-[1.1fr_1fr] items-center md:min-h-[620px]">
         {/* ---------- Text ---------- */}
         <ScrollMotion from={{ y: 0, opacity: 1 }} to={{ y: -60, opacity: 0.2 }} start={0.45} end={1}>
           {/* Breadcrumb */}
-          <nav className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-cream/50 mb-6">
+          <nav className="hidden md:flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-cream/50 mb-6">
             <Link href="/" className="hover:text-brass">Home</Link>
             <ChevronRight className="w-3 h-3" />
             <span className="text-cream/80">{title}</span>
           </nav>
 
           <span className="eyebrow mb-4">{eyebrow}</span>
-          <h1 className="font-display text-5xl md:text-7xl lg:text-8xl leading-[0.95]">{title}</h1>
+          <h1 className="font-display text-[2.6rem] md:text-7xl lg:text-8xl leading-[0.95]">{title}</h1>
           <span className="block w-20 h-px bg-brass mt-7" />
           {text && <p className="mt-6 max-w-lg text-cream/75 leading-relaxed">{text}</p>}
 

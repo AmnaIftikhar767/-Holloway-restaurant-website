@@ -34,7 +34,7 @@ export default function MenuPage() {
       />
 
       {/* Category bar — sticks under the navbar */}
-      <div className="sticky top-[72px] z-30 bg-ink/95 backdrop-blur border-b border-brass/15">
+      <div className="sticky top-[60px] md:top-[72px] z-30 bg-ink/95 backdrop-blur border-b border-brass/15">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-4 flex flex-col md:flex-row gap-4 md:items-center md:justify-between">
           <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-1 px-1" data-lenis-prevent>
             {["All", ...CATEGORIES].map((cat) => (
