@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/* ---------- Brand colours (change here to restyle the whole site) ---------- */
+@theme {
+  --color-ink: #15100D;        /* almost black */
+  --color-char: #211915;       /* dark brown panels */
+  --color-oxblood: #4A1410;    /* deep red hero */
+  --color-wine: #6E1F17;       /* buttons / accents */
+  --color-cream: #F4ECE0;      /* light background */
+  --color-sand: #E7DACA;       /* light borders */
+  --color-brass: #C9A063;      /* gold accent */
+  --color-ember: #D9772F;      /* fire orange */
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-ink);
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* Form fields look the same everywhere */
+.field {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(201 160 99 / 0.3);
+  background: rgb(255 255 255 / 0.04);
+  padding: 0.8rem 1rem;
+  font-size: 0.9rem;
+  color: var(--color-cream);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.field:focus {
+  border-color: var(--color-brass);
+}
+.field::placeholder {
+  color: rgb(244 236 224 / 0.35);
+}
+select.field option {
+  background: var(--color-char);
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgb(244 236 224 / 0.6);
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-brass);
+  color: var(--color-ink);
+  padding: 0.85rem 1.8rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: filter 0.2s, transform 0.2s;
+}
+.btn-primary:hover {
+  filter: brightness(1.1);
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgb(201 160 99 / 0.5);
+  padding: 0.85rem 1.8rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: background 0.2s;
+}
+.btn-outline:hover {
+  background: rgb(201 160 99 / 0.12);
+}
+
+.eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--color-brass);
+}
+
+/* Hide scrollbar on the category bar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
